@@ -1,0 +1,403 @@
+{
+ "background": [
+  255,
+  0,
+  255
+ ],
+ "sheets": {
+  "p1": {
+   "source": "assets/sprites/fighters/nono/nonosprite.png",
+   "output": "assets/sprites/fighters/nono/nonosprite_alpha.png"
+  }
+ },
+ "output_tres": "resources/fighters/nono/nono_frames.tres",
+ "animations": [
+  {
+   "name": "idle",
+   "sheet": "p1",
+   "box": [
+    0,
+    5,
+    935,
+    150
+   ],
+   "frames": [
+    0,
+    3
+   ],
+   "speed": 4,
+   "loop": true
+  },
+  {
+   "name": "walk",
+   "sheet": "p1",
+   "box": [
+    0,
+    5,
+    935,
+    150
+   ],
+   "frames": [
+    0,
+    1,
+    2,
+    1
+   ],
+   "speed": 8,
+   "loop": true
+  },
+  {
+   "name": "walk_back",
+   "sheet": "p1",
+   "box": [
+    0,
+    5,
+    935,
+    150
+   ],
+   "frames": [
+    1,
+    0,
+    2,
+    0
+   ],
+   "speed": 8,
+   "loop": true
+  },
+  {
+   "name": "jump",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    0
+   ],
+   "speed": 12
+  },
+  {
+   "name": "fall",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    0
+   ],
+   "speed": 12
+  },
+  {
+   "name": "crouch",
+   "sheet": "p1",
+   "boxes": [
+    [
+     0,
+     5,
+     935,
+     150
+    ],
+    [
+     0,
+     155,
+     935,
+     310
+    ]
+   ],
+   "frames": [
+    11,
+    12
+   ],
+   "speed": 14
+  },
+  {
+   "name": "block",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    7
+   ],
+   "speed": 12
+  },
+  {
+   "name": "crouch_block",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    8
+   ],
+   "speed": 12
+  },
+  {
+   "name": "hit",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    9,
+    3
+   ],
+   "speed": 14
+  },
+  {
+   "name": "hit_hard",
+   "sheet": "p1",
+   "boxes": [
+    [
+     0,
+     315,
+     850,
+     465
+    ],
+    [
+     0,
+     155,
+     935,
+     310
+    ]
+   ],
+   "frames": [
+    3,
+    21
+   ],
+   "speed": 12
+  },
+  {
+   "name": "hit_low",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    10
+   ],
+   "speed": 12
+  },
+  {
+   "name": "hit_air",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    4
+   ],
+   "speed": 12
+  },
+  {
+   "name": "crouch_hit",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    6
+   ],
+   "speed": 12
+  },
+  {
+   "name": "knockdown",
+   "sheet": "p1",
+   "box": [
+    0,
+    155,
+    935,
+    310
+   ],
+   "frames": [
+    6,
+    7
+   ],
+   "speed": 10
+  },
+  {
+   "name": "get_up",
+   "sheet": "p1",
+   "boxes": [
+    [
+     0,
+     315,
+     850,
+     465
+    ],
+    [
+     0,
+     5,
+     935,
+     150
+    ]
+   ],
+   "frames": [
+    6,
+    22
+   ],
+   "speed": 10
+  },
+  {
+   "name": "ko",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    4,
+    5
+   ],
+   "speed": 8
+  },
+  {
+   "name": "victory",
+   "sheet": "p1",
+   "boxes": [
+    [
+     0,
+     155,
+     935,
+     310
+    ],
+    [
+     0,
+     470,
+     820,
+     615
+    ]
+   ],
+   "frames": [
+    8,
+    19
+   ],
+   "speed": 5,
+   "loop": true
+  },
+  {
+   "name": "light_punch",
+   "sheet": "p1",
+   "box": [
+    0,
+    5,
+    935,
+    150
+   ],
+   "frames": [
+    3,
+    4,
+    3
+   ],
+   "speed": 12
+  },
+  {
+   "name": "heavy_punch",
+   "sheet": "p1",
+   "box": [
+    0,
+    5,
+    935,
+    150
+   ],
+   "frames": [
+    7,
+    8,
+    8,
+    7
+   ],
+   "speed": 12
+  },
+  {
+   "name": "crouch_light",
+   "sheet": "p1",
+   "box": [
+    0,
+    155,
+    935,
+    310
+   ],
+   "frames": [
+    0,
+    1,
+    0
+   ],
+   "speed": 12
+  },
+  {
+   "name": "crouch_heavy",
+   "sheet": "p1",
+   "box": [
+    0,
+    155,
+    935,
+    310
+   ],
+   "frames": [
+    2,
+    3,
+    3,
+    2
+   ],
+   "speed": 12
+  },
+  {
+   "name": "air_kick",
+   "sheet": "p1",
+   "box": [
+    0,
+    315,
+    850,
+    465
+   ],
+   "frames": [
+    0,
+    1,
+    1
+   ],
+   "speed": 12
+  },
+  {
+   "name": "glove_punch",
+   "sheet": "p1",
+   "box": [
+    0,
+    470,
+    820,
+    615
+   ],
+   "frames": [
+    0,
+    2,
+    3,
+    3
+   ],
+   "speed": 12
+  }
+ ]
+}

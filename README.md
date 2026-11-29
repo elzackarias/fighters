@@ -139,7 +139,7 @@ godot --path . res://tests/special_capture.tscn -- /tmp/capturas
 | El Chavo | ✅ |
 | Quico | ✅ |
 | Don Ramón | ✅ (sin ataques bajos ni aéreo propios: usa el rectángulo provisional) |
-| Ñoño | ⏳ placeholder |
+| Ñoño | ✅ |
 
 Pendiente (ver [`docs/PLAN.md`](docs/PLAN.md)): fondos de escenario, música de los niveles, movimientos especiales (la torta de jamón de Chavo, el coscorrón de Don Ramón...), ajuste fino de hitboxes por personaje e intros de round.
 

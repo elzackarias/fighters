@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://resources/attacks/crouch_light.tres" id="4"]
 [ext_resource type="Resource" path="res://resources/attacks/crouch_heavy.tres" id="5"]
 [ext_resource type="Resource" path="res://resources/attacks/air_kick.tres" id="6"]
+[ext_resource type="SpriteFrames" path="res://resources/fighters/nono/nono_frames.tres" id="7"]
 [ext_resource type="AudioStream" uid="uid://8ydiy5c8d574" path="res://assets/audio/nono/nono_golpe1.mp3" id="v_golpe1"]
 [ext_resource type="AudioStream" uid="uid://blymtjhps0oja" path="res://assets/audio/nono/nono_golpe2.mp3" id="v_golpe2"]
 [ext_resource type="AudioStream" uid="uid://dmp7yr1fkfuj6" path="res://assets/audio/nono/nono_golpe3.mp3" id="v_golpe3"]
@@ -26,6 +27,8 @@ jump_velocity = -560
 damage_multiplier = 1.25
 body_height = 130.0
 placeholder_color = Color(0.92, 0.86, 0.62, 1)
+sprite_frames = ExtResource("7")
+sprite_scale = 1.0
 light_attack = ExtResource("2")
 heavy_attack = ExtResource("3")
 crouch_light_attack = ExtResource("4")
