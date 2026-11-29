@@ -22,3 +22,5 @@ func _ready() -> void:
 	]
 	_menu_button.pressed.connect(GameManager.go_to_main_menu)
 	_menu_button.grab_focus()
+	GameAudio.wire_buttons(self)
+	GameAudio.play(GameAudio.CELEBRATION, -4.0)

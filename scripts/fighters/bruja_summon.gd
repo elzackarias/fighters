@@ -41,6 +41,7 @@ func setup(owner_fighter: Fighter, attack: AttackData) -> void:
 	_witch.scale = Vector2(witch_scale * side, witch_scale)  # el dibujo mira a la derecha
 	add_child(_witch)
 	_witch.play(&"appear")
+	GameAudio.play(GameAudio.BRUJA_MAGIC)
 	_puff(global_position + Vector2(0, 60))
 
 
@@ -56,6 +57,7 @@ func _physics_process(_delta: float) -> void:
 
 	if _frame == laugh_at:
 		_witch.play(&"laugh")
+		GameAudio.play(GameAudio.BRUJA_LAUGH)
 	elif _frame == cast_at:
 		_witch.play(&"cast")
 
@@ -93,6 +95,7 @@ func _transform() -> void:
 		_leave()
 		return
 	_puff(_target.global_position)
+	GameAudio.play(GameAudio.BRUJA_TRANSFORM)
 	var form := &"mula" if randf() < 0.5 else &"margot"
 	_target.set_disguise(BRUJA_FRAMES, form)
 	_target.hold(transform_hold + 20)

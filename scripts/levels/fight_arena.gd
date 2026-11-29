@@ -50,6 +50,7 @@ var _super_dim: ColorRect
 
 
 func _ready() -> void:
+	GameAudio.stop_music()  # la del menú; cada nivel trae la suya
 	level = GameManager.get_current_level()
 	GameManager.begin_match()
 	_setup_stage()
@@ -192,7 +193,12 @@ func _start_round() -> void:
 	_hud.set_time(time_left)
 	_hud.set_round_wins(GameManager.player_round_wins, GameManager.enemy_round_wins, level.rounds_to_win)
 
+	if GameManager.round_number == 1:
+		enemy.say_intro()  # el rival se presenta
 	await _hud.show_message("Round %d" % GameManager.round_number, 1.2)
+	if not is_inside_tree():
+		return
+	GameAudio.play(GameAudio.ROUND_START)
 	await _hud.show_message("¡A pelear!", 0.7)
 	if not is_inside_tree():
 		return
@@ -222,6 +228,7 @@ func _finish_round(winner: Fighter, reason: String) -> void:
 	phase = Phase.ROUND_OVER
 	_hud.pause_allowed = false
 	_set_controls(false)
+	GameAudio.play(GameAudio.ROUND_END)
 
 	var result := GameManager.RoundResult.DRAW
 	if winner == player:
@@ -246,6 +253,7 @@ func _finish_round(winner: Fighter, reason: String) -> void:
 		GameManager.MatchState.PLAYER_WON:
 			phase = Phase.MATCH_OVER
 			var msg := "¡Ganaste la vecindad!" if GameManager.is_last_level() else "¡Nivel superado!"
+			GameAudio.play(GameAudio.LEVEL_CLEAR)
 			await _hud.show_message(msg, 1.8)
 			GameManager.complete_level()
 		GameManager.MatchState.ENEMY_WON:

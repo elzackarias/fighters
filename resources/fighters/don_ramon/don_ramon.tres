@@ -7,6 +7,24 @@
 [ext_resource type="Resource" path="res://resources/attacks/crouch_heavy.tres" id="5"]
 [ext_resource type="Resource" path="res://resources/attacks/air_kick.tres" id="6"]
 [ext_resource type="SpriteFrames" path="res://resources/fighters/don_ramon/don_ramon_frames.tres" id="7"]
+[ext_resource type="AudioStream" uid="uid://ex4bqn27julj" path="res://assets/audio/donramon/donramon_golpe1.mp3" id="v_golpe1"]
+[ext_resource type="AudioStream" uid="uid://yqjrc30if3je" path="res://assets/audio/donramon/donramon_golpe2.mp3" id="v_golpe2"]
+[ext_resource type="AudioStream" uid="uid://c26mauaon8rh2" path="res://assets/audio/donramon/donramon_golpe3.mp3" id="v_golpe3"]
+[ext_resource type="AudioStream" uid="uid://blm87iqisc6wx" path="res://assets/audio/donramon/donramon_golpe4.mp3" id="v_golpe4"]
+[ext_resource type="AudioStream" uid="uid://dou4amyddtiiv" path="res://assets/audio/donramon/donramon_golpeado1.mp3" id="v_golpeado1"]
+[ext_resource type="AudioStream" uid="uid://c8gc2jba00yq5" path="res://assets/audio/donramon/donramon_golpeado2.mp3" id="v_golpeado2"]
+[ext_resource type="AudioStream" uid="uid://dfpsdvs3mr4ib" path="res://assets/audio/donramon/donramon_golpeado3.mp3" id="v_golpeado3"]
+[ext_resource type="AudioStream" uid="uid://kp6rew36cab1" path="res://assets/audio/donramon/donramon_golpeado4.mp3" id="v_golpeado4"]
+[ext_resource type="AudioStream" uid="uid://df8hk2yg8cmpa" path="res://assets/audio/donramon/donramon_golpeado5.mp3" id="v_golpeado5"]
+[ext_resource type="AudioStream" uid="uid://cjxwgbrjs1sho" path="res://assets/audio/donramon/donramon_golpeado6.mp3" id="v_golpeado6"]
+[ext_resource type="AudioStream" uid="uid://wpo5ds8eo4pc" path="res://assets/audio/donramon/donramon_golpeado7.mp3" id="v_golpeado7"]
+[ext_resource type="AudioStream" uid="uid://dn5n21kp7cs7" path="res://assets/audio/donramon/donramon_golpeado8.mp3" id="v_golpeado8"]
+[ext_resource type="AudioStream" uid="uid://cy6bv3xo4d6ls" path="res://assets/audio/donramon/donramon_golpeado9.mp3" id="v_golpeado9"]
+[ext_resource type="AudioStream" uid="uid://dd711jhx8au6t" path="res://assets/audio/donramon/donramon_golpeado10.mp3" id="v_golpeado10"]
+[ext_resource type="AudioStream" uid="uid://cyigcn8ayaoqp" path="res://assets/audio/donramon/donramon_idle1.mp3" id="v_idle1"]
+[ext_resource type="AudioStream" uid="uid://m77p624nvd4k" path="res://assets/audio/donramon/donramon_idle2.mp3" id="v_idle2"]
+[ext_resource type="AudioStream" uid="uid://ciwani8dubyej" path="res://assets/audio/donramon/donramon_sing.mp3" id="v_sing"]
+[ext_resource type="AudioStream" uid="uid://bv3jebfb0que0" path="res://assets/audio/donramon/donramon_win.mp3" id="v_win"]
 
 [resource]
 script = ExtResource("1")
@@ -25,3 +43,7 @@ heavy_attack = ExtResource("3")
 crouch_light_attack = ExtResource("4")
 crouch_heavy_attack = ExtResource("5")
 air_attack = ExtResource("6")
+voice_attack = Array[AudioStream]([ExtResource("v_golpe1"), ExtResource("v_golpe2"), ExtResource("v_golpe3"), ExtResource("v_golpe4")])
+voice_hurt = Array[AudioStream]([ExtResource("v_golpeado1"), ExtResource("v_golpeado2"), ExtResource("v_golpeado3"), ExtResource("v_golpeado4"), ExtResource("v_golpeado5"), ExtResource("v_golpeado6"), ExtResource("v_golpeado7"), ExtResource("v_golpeado8"), ExtResource("v_golpeado9"), ExtResource("v_golpeado10")])
+voice_idle = Array[AudioStream]([ExtResource("v_idle1"), ExtResource("v_idle2"), ExtResource("v_sing")])
+voice_win = Array[AudioStream]([ExtResource("v_win")])

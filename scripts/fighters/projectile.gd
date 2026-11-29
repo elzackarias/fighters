@@ -55,6 +55,7 @@ func _physics_process(delta: float) -> void:
 	if attack.projectile_gravity > 0.0 and velocity.y > 0.0 and global_position.y >= floor_y:
 		if _bounces_left > 0:
 			_bounces_left -= 1
+			GameAudio.play(GameAudio.PROJECTILE_BOUNCE, -6.0, 0.1)
 			global_position.y = floor_y
 			velocity.y = -velocity.y * attack.projectile_bounce_factor
 		else:

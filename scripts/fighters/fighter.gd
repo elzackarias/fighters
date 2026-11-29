@@ -101,6 +101,19 @@ const HARD_HIT_STUN_FRAMES := 20
 ## Altura para la que están diseñadas las formas de fighter.tscn (cuerpo y hurtbox).
 const BASE_BODY_HEIGHT := 140.0
 
+## Voces y efectos de sonido.
+const VOICE_ATTACK_CHANCE := 0.45  # no grita en cada golpe normal
+const VOICE_SPECIAL_CHANCE := 0.6  # los súpers siempre gritan
+const VOICE_ATTACK_COOLDOWN := 0.6  # segundos mínimos entre gritos de ataque
+const IDLE_VOICE_AFTER := 5.0  # segundos quieto antes de decir una frase
+const IDLE_VOICE_COOLDOWN := 12.0
+const WIN_VOICE_DELAY := 0.7  # que no se encime con la campana y el grito del K.O.
+const SWING_VOLUME_DB := -10.0
+
+## Importancia de una frase. Una voz que está sonando solo la interrumpe otra
+## de prioridad MAYOR (K.O. y victoria); las demás esperan a que termine.
+enum Voice { IDLE, ACTION, FINAL }
+
 @export var data: FighterData
 @export var is_player: bool = true
 ## Prefijo de las acciones del InputMap (p1_left, p1_light...). Permite un futuro P2 local.
@@ -156,6 +169,12 @@ var _throw_target: Fighter
 var _guard_cancel_buffer: int = 0
 ## Sprite que reemplaza al luchador mientras está transformado (Bruja del 71).
 var _disguise: AnimatedSprite2D
+var _voice: AudioStreamPlayer  # una sola voz por luchador
+var _voice_priority: Voice = Voice.IDLE  # la de la frase que está sonando
+var _voice_cooldown: float = 0.0
+var _idle_time: float = 0.0
+var _idle_voice_cooldown: float = 0.0
+var _starting_special: bool = false  # el especial elige su propio grito
 
 @onready var _body: Node2D = $Body
 @onready var _placeholder: ColorRect = $Body/Placeholder
@@ -176,6 +195,9 @@ func _ready() -> void:
 	_hitbox.area_entered.connect(_on_hitbox_area_entered)
 	_sprite.frame_changed.connect(_anchor_sprite_to_feet)
 	_sprite.animation_changed.connect(_anchor_sprite_to_feet)
+	_voice = AudioStreamPlayer.new()
+	_voice.name = "Voice"
+	add_child(_voice)
 
 	if data == null:
 		push_warning("%s no tiene FighterData; usando valores por defecto." % name)
@@ -224,6 +246,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_consume_one_shots()
 	_update_visuals(delta)
+	_update_idle_voice(delta)
 
 
 # --- API pública (la usan FightArena y AIController) --------------------------
@@ -246,6 +269,7 @@ func reset_for_round(spawn_position: Vector2) -> void:
 	freeze_frames = 0
 	ground_y = spawn_position.y
 	_air_attack_used = false
+	_idle_time = 0.0
 	commands.clear()
 	_change_state(State.IDLE)
 	_update_facing(true)
@@ -267,6 +291,7 @@ func receive_hit(attack: AttackData, attacker: Fighter, damage: int, source_x: f
 	var push := attack.knockback if final_hit else Vector2(attack.knockback.x * MULTIHIT_PUSH_FACTOR, 0.0)
 
 	if _is_blocking(attack):
+		GameAudio.play(GameAudio.HIT_LIGHT, -12.0, 0.05, 1.5)
 		_take_damage(attack.chip_damage)
 		_flash(Color(0.55, 0.75, 1.0))
 		if health <= 0:
@@ -278,6 +303,7 @@ func receive_hit(attack: AttackData, attacker: Fighter, damage: int, source_x: f
 		return true
 
 	_cancel_attack()  # un golpe interrumpe tu ataque
+	GameAudio.play(GameAudio.HIT_LIGHT, -6.0, 0.08)
 	_take_damage(damage)
 	gain_power(roundi(damage * POWER_GAIN_RECEIVED))
 	_flash(Color(1.0, 0.35, 0.35))
@@ -286,6 +312,7 @@ func receive_hit(attack: AttackData, attacker: Fighter, damage: int, source_x: f
 	if health <= 0:
 		_knock_out(push_dir)
 		return false
+	say(data.voice_hurt)
 
 	_thrower = null
 	if final_hit and attack.knockdown:
@@ -317,6 +344,8 @@ func gain_power(amount: int) -> void:
 	power = mini(power + amount, max_power())
 	if power != before:
 		power_changed.emit(power, max_power())
+		if is_player and power / POWER_PER_BAR > before / POWER_PER_BAR:
+			GameAudio.play(GameAudio.POWER_BAR, -6.0)  # se llenó una barra más
 
 
 func max_power() -> int:
@@ -395,6 +424,26 @@ func set_victory() -> void:
 	if state != State.KO:
 		_cancel_attack()
 		_change_state(State.VICTORY)
+		get_tree().create_timer(WIN_VOICE_DELAY, false).timeout.connect(say.bind(data.voice_win, Voice.FINAL))
+
+
+## Dice una frase al azar de `lines`. Si ya está hablando, la frase actual termina
+## y esta se descarta, salvo que `priority` sea mayor (entonces la corta).
+func say(lines: Array[AudioStream], priority: Voice = Voice.ACTION) -> void:
+	if lines.is_empty() or _voice == null:
+		return
+	if _voice.playing and priority <= _voice_priority:
+		return
+	_voice_priority = priority
+	_voice.stream = lines.pick_random()
+	_voice.play()
+	_voice_cooldown = VOICE_ATTACK_COOLDOWN
+
+
+## Frase de presentación al empezar la pelea.
+func say_intro() -> void:
+	_idle_voice_cooldown = IDLE_VOICE_COOLDOWN
+	say(data.voice_idle, Voice.IDLE)
 
 
 ## Puede iniciar una acción nueva (no está atacando, aturdido ni en el aire).
@@ -662,6 +711,7 @@ func _enter_knockdown(push_dir: float, push: Vector2) -> void:
 	_knockdown_phase = Knockdown.AIR
 	_knockdown_frames = 0
 	_change_state(State.KNOCKDOWN)
+	GameAudio.play(GameAudio.KNOCKDOWN, -8.0)
 	_play_animation(&"knockdown", true)
 
 
@@ -725,6 +775,7 @@ func _start_special(special: SpecialMoveData) -> void:
 	var attack := special.attack_for(_buffered_special_heavy)
 	_take_buffered_attack()
 	_cancel_attack()  # por si cancela un normal
+	_starting_special = true
 	if special.power_cost > 0:
 		power -= special.power_cost
 		power_changed.emit(power, max_power())
@@ -736,8 +787,13 @@ func _start_special(special: SpecialMoveData) -> void:
 			_start_attack(attack.whiff_attack, false)
 	else:
 		_start_attack(attack, false)
+	_starting_special = false
 	_current_special = special
+	var lines := data.voice_special if not data.voice_special.is_empty() else data.voice_attack
+	if special.is_super() or randf() < VOICE_SPECIAL_CHANCE:
+		say(lines)
 	if special.is_super():
+		GameAudio.play(GameAudio.SUPER_START)
 		super_started.emit(self)
 
 
@@ -764,6 +820,9 @@ func _start_attack(attack: AttackData, crouching: bool) -> void:
 	_hitbox_shape.position = Vector2(attack.hitbox_offset.x * facing, attack.hitbox_offset.y)
 	_change_state(State.ATTACK)
 	_play_attack_animation(attack)
+	GameAudio.play_random(GameAudio.SWINGS, SWING_VOLUME_DB, 0.1)
+	if not _starting_special and _voice_cooldown <= 0.0 and randf() < VOICE_ATTACK_CHANCE:
+		say(data.voice_attack)
 
 
 ## Se puede agarrar a un rival de pie (no en el aire, aturdido ni invulnerable) y cerca.
@@ -823,6 +882,7 @@ func _spawn_summon(attack: AttackData) -> void:
 
 
 func _spawn_projectile(attack: AttackData) -> void:
+	GameAudio.play(GameAudio.PROJECTILE_LAUNCH, -4.0, 0.08)
 	var p := Projectile.new()
 	p.setup(attack, self, facing)
 	p.position = global_position + Vector2(attack.hitbox_offset.x * facing, attack.hitbox_offset.y)
@@ -918,7 +978,22 @@ func _knock_out(push_dir: float) -> void:
 	_cancel_attack()
 	velocity = Vector2(push_dir * 260.0, -420.0)
 	_change_state(State.KO)
+	say(data.voice_ko if not data.voice_ko.is_empty() else data.voice_hurt, Voice.FINAL)
 	knocked_out.emit(self)
+
+
+## Si se queda quieto un rato, dice una de sus frases.
+func _update_idle_voice(delta: float) -> void:
+	_voice_cooldown = maxf(_voice_cooldown - delta, 0.0)
+	_idle_voice_cooldown = maxf(_idle_voice_cooldown - delta, 0.0)
+	if state != State.IDLE or not controls_enabled:
+		_idle_time = 0.0
+		return
+	_idle_time += delta
+	if _idle_time >= IDLE_VOICE_AFTER and _idle_voice_cooldown <= 0.0 and not _voice.playing:
+		_idle_time = 0.0
+		_idle_voice_cooldown = IDLE_VOICE_COOLDOWN
+		say(data.voice_idle, Voice.IDLE)
 
 
 # --- Física ------------------------------------------------------------------

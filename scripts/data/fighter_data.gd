@@ -49,3 +49,14 @@ extends Resource
 ## Especiales y súpers. El ORDEN es la prioridad cuando varios comandos coinciden:
 ## los más largos primero (↓↘→↓↘→ antes que ↓↘→; →↓↘ antes que ↓↘→).
 @export var specials: Array[SpecialMoveData] = []
+
+@export_group("Voces")
+## Se elige una al azar de cada lista. Las que estén vacías no suenan
+## (voice_ko vacía usa voice_hurt; voice_special vacía usa voice_attack).
+@export var voice_attack: Array[AudioStream] = []
+@export var voice_special: Array[AudioStream] = []
+@export var voice_hurt: Array[AudioStream] = []
+@export var voice_ko: Array[AudioStream] = []
+## Frases al empezar la pelea y cuando se queda quieto un rato.
+@export var voice_idle: Array[AudioStream] = []
+@export var voice_win: Array[AudioStream] = []

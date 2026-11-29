@@ -13,6 +13,23 @@
 [ext_resource type="Resource" path="res://resources/specials/quico/yoyo_aereo.tres" id="11"]
 [ext_resource type="Resource" path="res://resources/specials/quico/pelota.tres" id="12"]
 [ext_resource type="Resource" path="res://resources/specials/quico/pelota_aerea.tres" id="13"]
+[ext_resource type="AudioStream" uid="uid://cfn2406lyeepd" path="res://assets/audio/quico/quico_golpe1.mp3" id="v_golpe1"]
+[ext_resource type="AudioStream" uid="uid://d4e2ndae7wl2a" path="res://assets/audio/quico/quico_golpe2.mp3" id="v_golpe2"]
+[ext_resource type="AudioStream" uid="uid://duxdhlyo1x1r8" path="res://assets/audio/quico/quico_golpe3.mp3" id="v_golpe3"]
+[ext_resource type="AudioStream" uid="uid://ch0nysn6je8d8" path="res://assets/audio/quico/quico_golpe4.mp3" id="v_golpe4"]
+[ext_resource type="AudioStream" uid="uid://bltwdd251r2cw" path="res://assets/audio/quico/quico_golpeado1.mp3" id="v_golpeado1"]
+[ext_resource type="AudioStream" uid="uid://drmoox4f6f4pf" path="res://assets/audio/quico/quico_golpeado2.mp3" id="v_golpeado2"]
+[ext_resource type="AudioStream" uid="uid://dd8o1uhn0vc0x" path="res://assets/audio/quico/quico_golpeado3.mp3" id="v_golpeado3"]
+[ext_resource type="AudioStream" uid="uid://cmifsi13glc6t" path="res://assets/audio/quico/quico_golpeado4.mp3" id="v_golpeado4"]
+[ext_resource type="AudioStream" uid="uid://cu8086ymll4mu" path="res://assets/audio/quico/quico_golpeado5.mp3" id="v_golpeado5"]
+[ext_resource type="AudioStream" uid="uid://bcdjpay8sfvtb" path="res://assets/audio/quico/quico_golpeado6.mp3" id="v_golpeado6"]
+[ext_resource type="AudioStream" uid="uid://3oiqfcmap8ex" path="res://assets/audio/quico/quico_golpeado7.mp3" id="v_golpeado7"]
+[ext_resource type="AudioStream" uid="uid://7bd1pqtpdb8j" path="res://assets/audio/quico/quico_golpeado8.mp3" id="v_golpeado8"]
+[ext_resource type="AudioStream" uid="uid://u1cfvikkvl4i" path="res://assets/audio/quico/quico_idle1.mp3" id="v_idle1"]
+[ext_resource type="AudioStream" uid="uid://cdm8krnsovqhy" path="res://assets/audio/quico/quico_idle2.mp3" id="v_idle2"]
+[ext_resource type="AudioStream" uid="uid://dh44evm0p7f" path="res://assets/audio/quico/quico_idle3.mp3" id="v_idle3"]
+[ext_resource type="AudioStream" uid="uid://b2y2mcoaklc76" path="res://assets/audio/quico/quico_idle4.mp3" id="v_idle4"]
+[ext_resource type="AudioStream" uid="uid://d2p08ar85xs8c" path="res://assets/audio/quico/quico_win.mp3" id="v_win"]
 
 [resource]
 script = ExtResource("1")
@@ -32,3 +49,7 @@ crouch_light_attack = ExtResource("4")
 crouch_heavy_attack = ExtResource("5")
 air_attack = ExtResource("6")
 specials = Array[ExtResource("8")]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13")])
+voice_attack = Array[AudioStream]([ExtResource("v_golpe1"), ExtResource("v_golpe2"), ExtResource("v_golpe3"), ExtResource("v_golpe4")])
+voice_hurt = Array[AudioStream]([ExtResource("v_golpeado1"), ExtResource("v_golpeado2"), ExtResource("v_golpeado3"), ExtResource("v_golpeado4"), ExtResource("v_golpeado5"), ExtResource("v_golpeado6"), ExtResource("v_golpeado7"), ExtResource("v_golpeado8")])
+voice_idle = Array[AudioStream]([ExtResource("v_idle1"), ExtResource("v_idle2"), ExtResource("v_idle3"), ExtResource("v_idle4")])
+voice_win = Array[AudioStream]([ExtResource("v_win")])

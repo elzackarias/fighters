@@ -20,6 +20,22 @@
 [ext_resource type="Resource" path="res://resources/attacks/chavo/guard_cancel.tres" id="18"]
 [ext_resource type="Resource" path="res://resources/specials/chavo/azotes.tres" id="19"]
 [ext_resource type="Resource" path="res://resources/specials/chavo/bruja.tres" id="20"]
+[ext_resource type="AudioStream" uid="uid://blqe2ldtuiuvy" path="res://assets/audio/chavo/chavo_golpe1.mp3" id="v_golpe1"]
+[ext_resource type="AudioStream" uid="uid://stnvkvr0gmcp" path="res://assets/audio/chavo/chavo_golpe2.mp3" id="v_golpe2"]
+[ext_resource type="AudioStream" uid="uid://dwkv8161fwdpt" path="res://assets/audio/chavo/chavo_golpe3.mp3" id="v_golpe3"]
+[ext_resource type="AudioStream" uid="uid://bddq64vlxo3ng" path="res://assets/audio/chavo/chavo_golpe4.mp3" id="v_golpe4"]
+[ext_resource type="AudioStream" uid="uid://7kvjkjnxmrr3" path="res://assets/audio/chavo/chavo_golpe5.mp3" id="v_golpe5"]
+[ext_resource type="AudioStream" uid="uid://cq3advb0jv36f" path="res://assets/audio/chavo/chavo_chanfle.mp3" id="v_chanfle"]
+[ext_resource type="AudioStream" uid="uid://vwxpqkdonyif" path="res://assets/audio/chavo/chavo_sas.mp3" id="v_sas"]
+[ext_resource type="AudioStream" uid="uid://esgquxknrh7m" path="res://assets/audio/chavo/chavo_golpeado1.mp3" id="v_golpeado1"]
+[ext_resource type="AudioStream" uid="uid://tekrg6xnwexl" path="res://assets/audio/chavo/chavo_golpeado2.mp3" id="v_golpeado2"]
+[ext_resource type="AudioStream" uid="uid://co6vp8nt2ktaf" path="res://assets/audio/chavo/chavo_golpeado3.mp3" id="v_golpeado3"]
+[ext_resource type="AudioStream" uid="uid://bcbkb4g5y3s4m" path="res://assets/audio/chavo/chavo_golpeado4.mp3" id="v_golpeado4"]
+[ext_resource type="AudioStream" uid="uid://bfpwe7tmxgovc" path="res://assets/audio/chavo/chavo_golpeado5.mp3" id="v_golpeado5"]
+[ext_resource type="AudioStream" uid="uid://d1eowypsapr12" path="res://assets/audio/chavo/chavo_golpeado6.mp3" id="v_golpeado6"]
+[ext_resource type="AudioStream" uid="uid://dqlh2ksjhlt3i" path="res://assets/audio/chavo/chavo_golpeado7.mp3" id="v_golpeado7"]
+[ext_resource type="AudioStream" uid="uid://w8pq863yxtuh" path="res://assets/audio/chavo/chavo_idle1.mp3" id="v_idle1"]
+[ext_resource type="AudioStream" uid="uid://d11symubvk57f" path="res://assets/audio/chavo/chavo_win.mp3" id="v_win"]
 
 [resource]
 script = ExtResource("1")
@@ -42,3 +58,8 @@ throw_attack = ExtResource("16")
 back_throw_attack = ExtResource("17")
 guard_cancel_attack = ExtResource("18")
 specials = Array[ExtResource("8")]([ExtResource("13"), ExtResource("9"), ExtResource("20"), ExtResource("14"), ExtResource("10"), ExtResource("19"), ExtResource("15"), ExtResource("11"), ExtResource("12")])
+voice_attack = Array[AudioStream]([ExtResource("v_golpe1"), ExtResource("v_golpe2"), ExtResource("v_golpe3"), ExtResource("v_golpe4"), ExtResource("v_golpe5")])
+voice_special = Array[AudioStream]([ExtResource("v_chanfle"), ExtResource("v_sas")])
+voice_hurt = Array[AudioStream]([ExtResource("v_golpeado1"), ExtResource("v_golpeado2"), ExtResource("v_golpeado3"), ExtResource("v_golpeado4"), ExtResource("v_golpeado5"), ExtResource("v_golpeado6"), ExtResource("v_golpeado7")])
+voice_idle = Array[AudioStream]([ExtResource("v_idle1")])
+voice_win = Array[AudioStream]([ExtResource("v_win")])

@@ -73,6 +73,10 @@ La **barra de poder** (bajo los nombres, hasta 3 barras) se llena al pegar y al 
 
 ```
 assets/sprites/fighters/<id>/   Hojas de sprites originales y su versión sin fondo (*_alpha.png)
+assets/sprites/ui/              Fondo y logo del menú
+assets/audio/<personaje>/       Voces (golpe, golpeado, idle, win...): se asignan en el grupo "Voces" del FighterData
+assets/audio/sfx/               Efectos reutilizables (golpes, campana, UI, la Bruja...)
+assets/audio/music/             Música (menu.ogg)
 resources/
   fighters/<id>/<id>.tres         FighterData: stats, estatura, escala del sprite, ataques
   fighters/<id>/<id>_frames.tres  SpriteFrames con todas las animaciones del personaje
@@ -85,6 +89,7 @@ scripts/
   ai/ai_controller.gd             IA del rival
   levels/fight_arena.gd           Árbitro: rounds, tiempo, cámara, puntaje
   autoload/game_manager.gd        Flujo del juego y controles
+  autoload/audio.gd               Música y efectos (API estática GameAudio.play(...))
 tools/                            Recortador de hojas de sprites + configuración por personaje
 tests/                            Prueba de humo y capturas
 docs/PLAN.md                      Plan de desarrollo por fases
@@ -136,7 +141,7 @@ godot --path . res://tests/special_capture.tscn -- /tmp/capturas
 | Don Ramón | ✅ (sin ataques bajos ni aéreo propios: usa el rectángulo provisional) |
 | Ñoño | ⏳ placeholder |
 
-Pendiente (ver [`docs/PLAN.md`](docs/PLAN.md)): fondos de escenario, música y efectos de sonido, movimientos especiales (la torta de jamón de Chavo, el coscorrón de Don Ramón...), ajuste fino de hitboxes por personaje e intros de round.
+Pendiente (ver [`docs/PLAN.md`](docs/PLAN.md)): fondos de escenario, música de los niveles, movimientos especiales (la torta de jamón de Chavo, el coscorrón de Don Ramón...), ajuste fino de hitboxes por personaje e intros de round.
 
 ## Créditos y aviso legal
 

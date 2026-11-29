@@ -6,6 +6,15 @@
 [ext_resource type="Resource" path="res://resources/attacks/crouch_light.tres" id="4"]
 [ext_resource type="Resource" path="res://resources/attacks/crouch_heavy.tres" id="5"]
 [ext_resource type="Resource" path="res://resources/attacks/air_kick.tres" id="6"]
+[ext_resource type="AudioStream" uid="uid://8ydiy5c8d574" path="res://assets/audio/nono/nono_golpe1.mp3" id="v_golpe1"]
+[ext_resource type="AudioStream" uid="uid://blymtjhps0oja" path="res://assets/audio/nono/nono_golpe2.mp3" id="v_golpe2"]
+[ext_resource type="AudioStream" uid="uid://dmp7yr1fkfuj6" path="res://assets/audio/nono/nono_golpe3.mp3" id="v_golpe3"]
+[ext_resource type="AudioStream" uid="uid://bgtit2tk55cog" path="res://assets/audio/nono/nono_golpe4.mp3" id="v_golpe4"]
+[ext_resource type="AudioStream" uid="uid://bk84nl6an3f6l" path="res://assets/audio/nono/nono_golpeado1.mp3" id="v_golpeado1"]
+[ext_resource type="AudioStream" uid="uid://dnaw42uiduqeu" path="res://assets/audio/nono/nono_died.mp3" id="v_died"]
+[ext_resource type="AudioStream" uid="uid://du6feobl0uluf" path="res://assets/audio/nono/nono_idle1.mp3" id="v_idle1"]
+[ext_resource type="AudioStream" uid="uid://cnimaivs3nvif" path="res://assets/audio/nono/nono_idle2.mp3" id="v_idle2"]
+[ext_resource type="AudioStream" uid="uid://bb6ra2lrntej7" path="res://assets/audio/nono/nono_win.mp3" id="v_win"]
 
 [resource]
 script = ExtResource("1")
@@ -22,3 +31,8 @@ heavy_attack = ExtResource("3")
 crouch_light_attack = ExtResource("4")
 crouch_heavy_attack = ExtResource("5")
 air_attack = ExtResource("6")
+voice_attack = Array[AudioStream]([ExtResource("v_golpe1"), ExtResource("v_golpe2"), ExtResource("v_golpe3"), ExtResource("v_golpe4")])
+voice_hurt = Array[AudioStream]([ExtResource("v_golpeado1")])
+voice_ko = Array[AudioStream]([ExtResource("v_died")])
+voice_idle = Array[AudioStream]([ExtResource("v_idle1"), ExtResource("v_idle2")])
+voice_win = Array[AudioStream]([ExtResource("v_win")])
