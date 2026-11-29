@@ -1,4 +1,4 @@
-# Pleito en la Vecindad
+# El Chavo Fighters
 
 Juego de peleas 2D estilo *Street Fighter* con los personajes de **El Chavo animado**, hecho en **Godot 4**. Fan game sin fines de lucro.
 
