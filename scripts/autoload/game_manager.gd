@@ -24,6 +24,9 @@ const LEVELS: Array[String] = [
 	"res://resources/levels/level_3_acapulco.tres",
 ]
 const FADE_TIME := 0.35
+## Ventana al iniciar: lo más grande que quepa en 3:2 dentro de esta fracción de la pantalla.
+const WINDOW_ASPECT := 3.0 / 2.0
+const WINDOW_SCREEN_FRACTION := 0.85
 
 ## Controles por defecto (teclado + mando). Se registran al iniciar si no existen
 ## en Proyecto > Configuración > Mapa de entrada, así puedes redefinirlos allí.
@@ -67,6 +70,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # las transiciones funcionan aunque haya pausa
 	_register_default_inputs()
 	_create_fade_layer()
+	_fit_window_to_screen()
 
 
 # --- Navegación --------------------------------------------------------------
@@ -177,6 +181,22 @@ func change_scene(path: String) -> void:
 func _load_current_level() -> void:
 	level_started.emit(current_level_index, get_current_level())
 	change_scene(ARENA_SCENE)
+
+
+## Agranda la ventana al iniciar (en 3:2) y la centra en la pantalla actual.
+func _fit_window_to_screen() -> void:
+	if OS.has_feature("web") or DisplayServer.get_name() == "headless":
+		return
+	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		return
+	var screen := DisplayServer.window_get_current_screen()
+	var usable := DisplayServer.screen_get_usable_rect(screen)
+	var height := usable.size.y * WINDOW_SCREEN_FRACTION
+	var width := minf(height * WINDOW_ASPECT, usable.size.x * WINDOW_SCREEN_FRACTION)
+	height = width / WINDOW_ASPECT
+	var size := Vector2i(roundi(width), roundi(height))
+	DisplayServer.window_set_size(size)
+	DisplayServer.window_set_position(usable.position + (usable.size - size) / 2)
 
 
 func _create_fade_layer() -> void:
