@@ -50,7 +50,6 @@ var _super_dim: ColorRect
 
 
 func _ready() -> void:
-	GameAudio.stop_music()  # la del menú; cada nivel trae la suya
 	level = GameManager.get_current_level()
 	GameManager.begin_match()
 	_setup_stage()
@@ -97,9 +96,12 @@ func _setup_stage() -> void:
 		_place_stage_sprite()
 		_floor_visual.hide()
 		_stage_label.hide()
-	if level.music:
+	if level.music:  # un nivel puede traer su propia música
+		GameAudio.stop_music()
 		_music.stream = level.music
 		_music.play()
+	else:
+		GameAudio.play_fight_music()
 
 
 ## El cielo está en un CanvasLayer (coordenadas de pantalla): lo escalamos
