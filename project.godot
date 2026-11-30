@@ -25,7 +25,6 @@ Audio="*res://scripts/autoload/audio.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=854
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [layer_names]
 
