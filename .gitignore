@@ -7,3 +7,6 @@
 
 # Exportaciones
 /build/
+
+# Python
+__pycache__/
